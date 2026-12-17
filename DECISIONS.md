@@ -57,3 +57,16 @@ Neueste Einträge stehen jeweils am Ende des Abschnitts.
 | Prompt Caching (Generierung) | Systemprompt + Unterlagen-Ausschnitt sind der gecachte Präfix; die Aufgabe steht in der User-Nachricht | Zusammenfassung, Karten und Quiz zum selben Ausschnitt zahlen den Text nur einmal voll, danach ~10 %. |
 | Dubletten | Vorhandene Karten-Vorderseiten/Fragen der Unterlage werden im Prompt als „nicht wiederholen“ mitgegeben | So kann man gefahrlos „noch mehr erzeugen“. |
 | Antwortformat der Route | NDJSON-Stream mit Lebenszeichen | Hält die Verbindung offen, solange Claude arbeitet. |
+
+## Chat „Pie“ (Phase 4)
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Kontext-Strategie | **Kleines Fach** (≤ ~45.000 Tokens): alle Abschnitte stehen nummeriert im gecachten System-Block. **Großes Fach**: Unterlagenliste + Zusammenfassungen sind gecacht, die 8 besten Abschnitte kommen per hybrider Suche zur Frage dazu | Bei kleinen Fächern ist „alles im Kontext“ genauer als jede Suche und dank Prompt Caching ab der zweiten Frage ~90 % günstiger. Bei großen Fächern bleibt die Anfrage schlank. |
+| Prompt Caching (Chat) | Breakpoints: (1) Systemprompt + Fach-Kontext, (2) Ende des bisherigen Verlaufs. Das Verlaufsfenster springt nur in 8er-Schritten | Der Präfix bleibt Byte für Byte gleich; der Verlauf wächst nur hinten an. |
+| Modi | Als Betreiber-Hinweis **nach** der Nutzernachricht (`role: "system"` in `messages`) | Ein Moduswechsel verändert den gecachten Präfix nicht. Für Modelle ohne diese Funktion wird der Hinweis an die Nachricht angehängt. |
+| Quellen | Pie zitiert mit `[n]`; gespeichert und angezeigt werden nur die tatsächlich zitierten Quellen (Titel, Seite, Auszug) | Nachvollziehbar, ohne den Verlauf mit Volltext aufzublähen. Nicht existierende Nummern werden verworfen. |
+| „Nicht in den Unterlagen“ | Der Systemprompt verlangt, das früh und klar zu sagen; Allgemeinwissen wird als solches gekennzeichnet | Wie gefordert – und sie weiß immer, worauf sie sich für die Prüfung verlassen kann. |
+| „Mach Karteikarten daraus“ | Strukturierte Ausgabe (gleiche JSON→zod→Retry-Logik), Vorschau im Chat, Auswahl per Häkchen, dann „ins Lernset übernehmen“ | Sie entscheidet, was ins Lernset kommt; doppeltes Übernehmen ist ausgeschlossen. |
+| Chat-Titel | Haiku vergibt nach der ersten Nachricht einen kurzen Titel (parallel zur Antwort) | Typische „kleine Aufgabe“; bei Fehlern wird die erste Nachricht gekürzt verwendet. |
+| Streaming | NDJSON über `fetch` + `ReadableStream`; Stopp-Knopf bricht die Anfrage wirklich ab | Kein zusätzliches SDK im Browser nötig; der API-Key bleibt auf dem Server. |

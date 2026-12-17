@@ -222,6 +222,9 @@ export interface DraftCard {
   explanation?: string | null;
   source_page?: number | null;
   source_label?: string | null;
+  document_id?: string | null;
+  /** true, sobald die Karte ins Lernset übernommen wurde */
+  saved?: boolean;
 }
 
 export interface ChatMessage {

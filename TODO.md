@@ -25,10 +25,10 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Alles bearbeitbar, löschbar, manuell ergänzbar
 
 ## Phase 4 – KI-Chat „Pie“
-- [ ] Chat pro Fach mit RAG und Quellenangaben
-- [ ] Streaming, Markdown, gespeicherter Verlauf
-- [ ] Modi (Einfach erklären, Abfragen, Vergleichen, Zusammenfassen, Karteikarten)
-- [ ] Prompt Caching für den Dokumentkontext
+- [x] Chat pro Fach mit RAG und Quellenangaben
+- [x] Streaming, Markdown, gespeicherter Verlauf
+- [x] Modi (Einfach erklären, Abfragen, Vergleichen, Zusammenfassen, Karteikarten)
+- [x] Prompt Caching für den Dokumentkontext
 
 ## Phase 5 – Lernen
 - [ ] Karteikarten mit FSRS, Swipe-Gesten, Tastaturkürzel

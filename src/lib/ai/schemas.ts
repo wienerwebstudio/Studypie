@@ -150,3 +150,42 @@ export function salvageQuestions(value: unknown): z.infer<typeof quizSchema> | n
     .slice(0, 40);
   return questions.length > 0 ? { questions } : null;
 }
+
+// ───────────────────────── Karteikarten aus dem Chat ─────────────────────────
+export const chatCardsWireSchema = z.object({
+  cards: z.array(
+    z.object({
+      card_type: z.enum(CARD_TYPES),
+      front: z.string(),
+      back: z.string(),
+      explanation: z.string().nullable(),
+      source: z.number().nullable(),
+    }),
+  ),
+});
+
+export const chatCardSchema = z.object({
+  card_type: z.enum(CARD_TYPES),
+  front: z.string().trim().min(3, { error: "front ist zu kurz" }).max(2000),
+  back: z.string().trim().min(1, { error: "back darf nicht leer sein" }).max(4000),
+  explanation: nullableText(2000),
+  source: z
+    .number()
+    .nullable()
+    .transform((value) => (value != null && Number.isInteger(value) && value >= 1 ? value : null)),
+});
+export const chatCardsSchema = z.object({
+  cards: z.array(chatCardSchema).min(1, { error: "cards darf nicht leer sein" }).max(20),
+});
+export type ChatCard = z.infer<typeof chatCardSchema>;
+
+export function salvageChatCards(value: unknown): z.infer<typeof chatCardsSchema> | null {
+  const list = Array.isArray(value) ? value : (value as { cards?: unknown } | null)?.cards;
+  if (!Array.isArray(list)) return null;
+  const cards = list
+    .map((item) => chatCardSchema.safeParse(item))
+    .filter((result) => result.success)
+    .map((result) => result.data as ChatCard)
+    .slice(0, 20);
+  return cards.length > 0 ? { cards } : null;
+}
