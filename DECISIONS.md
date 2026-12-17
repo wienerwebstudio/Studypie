@@ -101,3 +101,17 @@ Neueste Einträge stehen jeweils am Ende des Abschnitts.
 | Maskottchen | Stimmung und Text ergeben sich aus Fälligem, Streak, Pause und Prüfungsnähe (`src/lib/motivation.ts`) – nach längerer Pause schläft Pie, macht aber nie Vorwürfe | Motivierend, nie beschämend. |
 | Pomodoro | Kuchen-Timer (die Füllung wird „aufgegessen“), Zustand in `localStorage`, Zeit wird aus dem Endzeitpunkt berechnet | Läuft korrekt weiter, auch wenn der Tab im Hintergrund gedrosselt oder neu geladen wird. |
 | Push | Web-Push mit VAPID (`web-push`), Opt-in in den Einstellungen, stündlicher Netlify-Job → `/api/cron/reminders` (mit `CRON_SECRET`) | Höchstens eine Erinnerung pro Tag zur gewählten Stunde und nur, wenn noch nicht gelernt wurde. Ohne VAPID-Schlüssel ist die Funktion sauber deaktiviert. |
+
+## Kosten, Sicherheit, Datenschutz (Phase 7)
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Verbrauchsprotokoll | Jede Claude- und Embedding-Anfrage schreibt eine Zeile in `ai_usage` (Funktion, Modell, Input/Output/Cache-Tokens, geschätzte Kosten) | Transparenz in den Einstellungen; Grundlage fürs Limit. |
+| Monatslimit | In **Tokens** (Standard 5 Mio.), einstellbar; die Anzeige zeigt zusätzlich die geschätzten Kosten in US-Dollar. Vor jeder KI-Anfrage wird geprüft – ist das Limit erreicht, kommt eine freundliche Meldung statt einer Anfrage | Wie gefordert tokenbasiert; der Dollar-Wert macht es greifbar. Lernen und Quiz funktionieren ohne KI weiter. |
+| Abrechnungsmonat | Kalendermonat in UTC | Einfach und eindeutig; ein paar Stunden Verschiebung zur Ortszeit sind hier unerheblich. |
+| Rate-Limits | Pro Nutzerin und Route-Gruppe (Chat 40/10 Min., Generierung 30/10 Min., OCR 400/h, Schreibzugriffe 600/10 Min., Konto 5/h) | Schutz vor Schleifen/Missbrauch, ohne normales Lernen zu bremsen. |
+| API-Keys | Nur in `src/lib/env.server.ts` gelesen (`server-only`); ein Test prüft, dass kein Client-Code darauf zugreift | Ein versehentlicher Import bricht schon den Build. |
+| Content-Security-Policy | Skripte/Verbindungen nur von der eigenen Adresse und dem eigenen Supabase-Projekt; `frame-ancestors 'none'` | Begrenzt die Folgen von XSS. `'unsafe-inline'` für Skripte ist nötig, weil Next.js Inline-Skripte ohne Nonce ausliefert. |
+| Konto löschen | Server Action mit Bestätigungswort: erst alle Dateien im Storage, dann der Auth-User – Postgres löscht alles Übrige per `ON DELETE CASCADE` (inkl. Embeddings) | Ein Test stellt sicher, dass wirklich jede Tabelle kaskadierend am User hängt. |
+| Datenexport | `/api/export` liefert alle eigenen Daten als JSON (DSGVO Art. 20) | War nicht verlangt, gehört aber zu einer ehrlichen Datenschutzseite. |
+| Datenschutzseite | Kurz, verständlich, ohne Tracking-Versprechen, die nicht stimmen: nennt Supabase (EU), Netlify, Anthropic (Verarbeitung ggf. in den USA) und optional Voyage | Name/Kontakt der verantwortlichen Person kommen aus `NEXT_PUBLIC_OPERATOR_NAME` / `NEXT_PUBLIC_OPERATOR_CONTACT`. |

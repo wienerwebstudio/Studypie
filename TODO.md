@@ -42,10 +42,10 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Browser-Push-Erinnerungen (opt-in)
 
 ## Phase 7 – Kosten, Sicherheit, Datenschutz
-- [ ] Token-Protokoll, Monatslimit, Anzeige in den Einstellungen
-- [ ] Rate-Limiting auf API-Routen, Keys nur serverseitig
-- [ ] Account + alle Daten löschbar
-- [ ] Datenschutzseite
+- [x] Token-Protokoll, Monatslimit, Anzeige in den Einstellungen
+- [x] Rate-Limiting auf API-Routen, Keys nur serverseitig
+- [x] Account + alle Daten löschbar
+- [x] Datenschutzseite
 
 ## Phase 8 – Feinschliff & Übergabe
 - [ ] Leere Zustände, Ladezustände, Fehlermeldungen mit Maskottchen
