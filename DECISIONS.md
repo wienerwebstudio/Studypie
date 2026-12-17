@@ -44,3 +44,16 @@ Neueste Einträge stehen jeweils am Ende des Abschnitts.
 | Embeddings | **Voyage AI** (`voyage-3.5`, 1024 Dimensionen), optional | Anthropic bietet keine eigenen Embeddings an und empfiehlt Voyage; sehr gut für Deutsch, großzügiges Gratis-Kontingent. Es ist aber ein 5. Key – deshalb **optional**. |
 | Suche ohne Embeddings | Hybride Suche `match_chunks`: Vektor **und** deutsche Postgres-Volltextsuche, per Reciprocal Rank Fusion gemischt | Ohne `VOYAGE_API_KEY` läuft alles über die Volltextsuche – StudyPie funktioniert also schon mit den vier Pflicht-Keys. Mit Key wird die Suche „sinngemäß“ besser. |
 | Abbruch | Bleibt eine Verarbeitung hängen (Tab geschlossen), kann sie in der Liste mit ↻ neu gestartet werden | Die Datei liegt schon im Storage und wird von dort erneut gelesen. |
+
+## KI-Generierung (Phase 3)
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Modelle | `claude-sonnet-5-5` für Zusammenfassungen, Karten, Quiz; `claude-haiku-5-5` für OCR und Chat-Titel | Wie vorgegeben. Per Umgebungsvariable änderbar. |
+| Denken/Effort | Kein `thinking`-Parameter (Sonnet 5.5 denkt adaptiv), `output_config.effort`: `medium` für Generierung, `low` für Chat und OCR | Aktuelle API: `budget_tokens`, `temperature` und abgeschaltetes Denken werden von Sonnet 5.5 abgelehnt. |
+| Ausweichmodell | Für Sonnet ist das serverseitige Fallback aktiv (`fallbacks: "default"`, Beta `server-side-fallback-2026-07-01`) | Psychotherapie-Inhalte (Fallvignetten, Suizidalität, Trauma) können Sicherheitsfilter fälschlich auslösen. Dann übernimmt automatisch das von Anthropic empfohlene Ersatzmodell. Haiku unterstützt das nicht; dort wird eine Ablehnung freundlich gemeldet. |
+| Striktes JSON | Drei Stufen: (1) `output_config.format` mit JSON-Schema, (2) zod-Prüfung mit strengeren Regeln, (3) **ein** erneuter Versuch mit der konkreten Fehlerbeschreibung | Genau wie gefordert. Zusätzlich werden nach zwei Fehlversuchen einzelne gültige Karten/Fragen gerettet, statt alles zu verwerfen. Getestet in `tests/ai-json.test.ts`. |
+| Arbeitspakete | Lange Unterlagen werden in Pakete von ~9.000 Tokens geteilt (bevorzugt an Kapitelgrenzen); der Browser ruft sie nacheinander ab | Jede Anfrage bleibt kurz (kein Server-Timeout), der Fortschritt ist sichtbar, und ein Abbruch verliert nichts. |
+| Prompt Caching (Generierung) | Systemprompt + Unterlagen-Ausschnitt sind der gecachte Präfix; die Aufgabe steht in der User-Nachricht | Zusammenfassung, Karten und Quiz zum selben Ausschnitt zahlen den Text nur einmal voll, danach ~10 %. |
+| Dubletten | Vorhandene Karten-Vorderseiten/Fragen der Unterlage werden im Prompt als „nicht wiederholen“ mitgegeben | So kann man gefahrlos „noch mehr erzeugen“. |
+| Antwortformat der Route | NDJSON-Stream mit Lebenszeichen | Hält die Verbindung offen, solange Claude arbeitet. |

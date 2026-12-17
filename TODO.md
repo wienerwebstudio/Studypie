@@ -19,10 +19,10 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Upload-Fortschritt und Status in der UI
 
 ## Phase 3 – KI-Generierung
-- [ ] Zusammenfassung, Karteikarten, Quizfragen pro Upload/Seitenbereich
-- [ ] Spezielle Kartentypen (Begriff↔Definition, Theorie↔Vertreter:in, Vergleich, Fallvignette)
-- [ ] Striktes JSON → zod → ein Wiederholungsversuch
-- [ ] Alles bearbeitbar, löschbar, manuell ergänzbar
+- [x] Zusammenfassung, Karteikarten, Quizfragen pro Upload/Seitenbereich
+- [x] Spezielle Kartentypen (Begriff↔Definition, Theorie↔Vertreter:in, Vergleich, Fallvignette)
+- [x] Striktes JSON → zod → ein Wiederholungsversuch
+- [x] Alles bearbeitbar, löschbar, manuell ergänzbar
 
 ## Phase 4 – KI-Chat „Pie“
 - [ ] Chat pro Fach mit RAG und Quellenangaben

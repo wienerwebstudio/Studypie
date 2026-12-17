@@ -76,8 +76,17 @@ export function toTokenUsage(usage: {
   };
 }
 
+/**
+ * Text der Antwort. Hat ein Ausweichmodell übernommen (Block vom Typ "fallback"),
+ * zählt nur der Text NACH der letzten Übergabe – der abgebrochene Anfang wird verworfen.
+ */
 export function textFromContent(content: ReadonlyArray<{ type: string; text?: string }>): string {
+  let start = 0;
+  content.forEach((block, index) => {
+    if (block.type === "fallback") start = index + 1;
+  });
   return content
+    .slice(start)
     .filter((block) => block.type === "text" && typeof block.text === "string")
     .map((block) => block.text as string)
     .join("");
