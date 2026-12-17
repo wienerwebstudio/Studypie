@@ -148,7 +148,7 @@ export function SummaryList({
                     {summary.key_terms.length > 0 ? (
                       <div className="mt-4">
                         <h3 className="mb-2 text-sm">Wichtige Begriffe</h3>
-                        <dl className="grid gap-2 sm:grid-cols-2">
+                        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {summary.key_terms.map((item) => (
                             <div key={item.term} className="rounded-xl bg-muted px-3 py-2">
                               <dt className="font-heading text-sm font-bold">{item.term}</dt>

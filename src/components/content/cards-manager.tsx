@@ -116,7 +116,7 @@ export function CardEditor({ open, onOpenChange, subjectId, card, documentId = n
             <Textarea id={`${formId}-back`} name="back" required rows={4} maxLength={6000} defaultValue={card?.back} placeholder={hints.back} aria-invalid={errors.back ? true : undefined} />
             <FieldError>{errors.back}</FieldError>
           </div>
-          <div className="grid gap-3 sm:grid-cols-[1fr_7rem]">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_7rem]">
             <div>
               <Label htmlFor={`${formId}-explanation`}>Merkhilfe (optional)</Label>
               <Input id={`${formId}-explanation`} name="explanation" maxLength={4000} defaultValue={card?.explanation ?? ""} />

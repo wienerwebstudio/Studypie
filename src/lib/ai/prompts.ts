@@ -127,7 +127,7 @@ export const CHAT_MODES = ["free", "explain", "quiz", "compare", "summarize", "f
 export type ChatMode = (typeof CHAT_MODES)[number];
 
 export const CHAT_MODE_META: Record<ChatMode, { label: string; emoji: string; placeholder: string; starter?: string }> = {
-  free: { label: "Frei fragen", emoji: "💬", placeholder: "Frag Pie etwas zu deinen Unterlagen …" },
+  free: { label: "Frei fragen", emoji: "💬", placeholder: "Frag Pie etwas …" },
   explain: { label: "Erklär's mir einfach", emoji: "🧸", placeholder: "Was soll Pie einfach erklären?" },
   quiz: {
     label: "Frag mich ab",

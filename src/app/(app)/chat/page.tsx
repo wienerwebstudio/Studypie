@@ -42,7 +42,7 @@ export default async function ChatHubPage() {
   return (
     <>
       <PageHeader title="Pie fragen" description="Wähl ein Fach – Pie antwortet anhand deiner Unterlagen, mit Quellenangabe." />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {subjects.map((subject) => (
           <Link
             key={subject.id}

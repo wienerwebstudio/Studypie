@@ -158,6 +158,7 @@
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
     overscroll-behavior-y: none;
+    overflow-x: clip;
   }
   h1, h2, h3, h4, .font-heading {
     font-family: var(--font-heading);

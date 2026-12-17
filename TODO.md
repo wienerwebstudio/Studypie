@@ -48,8 +48,8 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Datenschutzseite
 
 ## Phase 8 – Feinschliff & Übergabe
-- [ ] Leere Zustände, Ladezustände, Fehlermeldungen mit Maskottchen
-- [ ] Seed-Skript „Entwicklungspsychologie“
-- [ ] Tests: FSRS, JSON-Parsing, Lernplan, RLS
-- [ ] README.md (Setup bis Netlify-Deploy)
-- [ ] Finaler Check: build, lint, tests, Durchklicken
+- [x] Leere Zustände, Ladezustände, Fehlermeldungen mit Maskottchen
+- [x] Seed-Skript „Entwicklungspsychologie“
+- [x] Tests: FSRS, JSON-Parsing, Lernplan, RLS
+- [x] README.md (Setup bis Netlify-Deploy)
+- [x] Finaler Check: build, lint, tests, Durchklicken

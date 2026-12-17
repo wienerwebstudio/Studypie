@@ -228,8 +228,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Card>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div className="flex min-w-0 flex-col gap-5">
           {/* ── Plan für heute ── */}
           <section aria-labelledby="today-plan">
             <div className="mb-2 flex items-center justify-between">
@@ -292,7 +292,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </section>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           {/* ── Woche ── */}
           <Card>
             <CardContent className="p-4">

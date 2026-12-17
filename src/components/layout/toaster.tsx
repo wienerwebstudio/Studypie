@@ -7,6 +7,7 @@ export function Toaster() {
     <SonnerToaster
       position="top-center"
       offset={16}
+      mobileOffset={{ top: 64 }}
       toastOptions={{
         classNames: {
           toast:

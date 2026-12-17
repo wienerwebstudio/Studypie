@@ -101,7 +101,7 @@ export default async function SubjectOverviewPage({ params }: { params: Promise<
     <div className="flex flex-col gap-5">
       {subject.description ? <p className="text-sm text-muted-foreground">{subject.description}</p> : null}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <ActionTile
           href={`${base}/lernen`}
           icon={<GraduationCap />}

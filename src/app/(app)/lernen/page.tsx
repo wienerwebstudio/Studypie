@@ -51,7 +51,7 @@ export default async function LearnHubPage() {
         <div className="flex-1">
           {todo > 0 ? (
             <>
-              <h2 className="text-2xl text-white">{todo} Karten warten heute auf dich</h2>
+              <h2 className="text-2xl text-white">{todo === 1 ? "1 Karte wartet" : `${todo} Karten warten`} heute auf dich</h2>
               <p className="mt-1 text-sm text-white/85">
                 {due} zum Wiederholen{newToday > 0 ? ` · ${newToday} neue` : ""} – in kleinen Runden schaffst du das locker. 💗
               </p>

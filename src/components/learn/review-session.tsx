@@ -191,8 +191,8 @@ export function ReviewSession({ cards, subjectId, title, backHref, practice = fa
     const known = reviewed - again;
     return (
       <div className="mx-auto flex min-h-[80dvh] max-w-md flex-col items-center justify-center text-center">
-        <PieMascot mood={cards.length === 0 ? "sleeping" : "proud"} size={150} animated />
-        {cards.length === 0 ? (
+        <PieMascot mood={reviewed === 0 ? "sleeping" : "proud"} size={150} animated />
+        {reviewed === 0 ? (
           <>
             <h1 className="mt-3 text-2xl">Alles erledigt für heute! 💗</h1>
             <p className="mt-2 text-muted-foreground">Gerade ist keine Karte fällig. Gönn dir eine Pause – oder üb frei weiter.</p>
@@ -220,7 +220,7 @@ export function ReviewSession({ cards, subjectId, title, backHref, practice = fa
           <Button asChild>
             <Link href={backHref}>Fertig</Link>
           </Button>
-          {cards.length > 0 ? (
+          {reviewed > 0 ? (
             <Button variant="secondary" onClick={() => window.location.reload()}>
               <RotateCcw aria-hidden="true" />
               Weiterlernen

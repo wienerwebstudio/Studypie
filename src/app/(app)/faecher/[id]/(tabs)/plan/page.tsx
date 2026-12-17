@@ -61,7 +61,7 @@ export default async function SubjectPlanPage({ params }: { params: Promise<{ id
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {editDate}
-          {daysLeft >= 0 ? <GeneratePlanButton subjectId={subject.id} hasPlan={items.length > 0} /> : null}
+          {daysLeft >= 0 && items.length > 0 ? <GeneratePlanButton subjectId={subject.id} hasPlan /> : null}
         </div>
         {items.length > 0 ? (
           <div className="w-full">

@@ -197,7 +197,7 @@ function QuestionEditor({
           ) : null}
 
           {type === "cloze" ? (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <Label htmlFor={`${formId}-correct`}>Lösung</Label>
                 <Input id={`${formId}-correct`} required maxLength={300} value={correctText} onChange={(event) => setCorrectText(event.target.value)} placeholder="John Bowlby" />
