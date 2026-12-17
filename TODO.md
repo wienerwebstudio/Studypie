@@ -12,11 +12,11 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Auth: Login, Registrierung, Passwort vergessen / neu setzen
 
 ## Phase 2 – Fächer & Uploads
-- [ ] Fächer anlegen/bearbeiten/löschen (Farbe + Emoji)
-- [ ] Upload PDF, DOCX, PPTX, Bilder (direkt in Supabase Storage)
-- [ ] Textextraktion, OCR über Claude Vision für Bilder/gescannte Seiten
-- [ ] Abschnitte mit Seitenangabe, Embeddings in pgvector
-- [ ] Upload-Fortschritt und Status in der UI
+- [x] Fächer anlegen/bearbeiten/löschen (Farbe + Emoji)
+- [x] Upload PDF, DOCX, PPTX, Bilder (direkt in Supabase Storage)
+- [x] Textextraktion, OCR über Claude Vision für Bilder/gescannte Seiten
+- [x] Abschnitte mit Seitenangabe, Embeddings in pgvector
+- [x] Upload-Fortschritt und Status in der UI
 
 ## Phase 3 – KI-Generierung
 - [ ] Zusammenfassung, Karteikarten, Quizfragen pro Upload/Seitenbereich

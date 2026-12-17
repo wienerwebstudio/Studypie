@@ -30,3 +30,17 @@ Neueste Einträge stehen jeweils am Ende des Abschnitts.
 | Enums | `text` + `CHECK` statt Postgres-Enums | Leichter erweiterbar. |
 | Auth | Server Actions (Cookies werden serverseitig gesetzt), `/auth/callback` (PKCE) **und** `/auth/confirm` (token_hash) | Funktioniert mit den Standard-Mails von Supabase und mit angepassten Vorlagen. |
 | RLS-Tests | Vitest + PGlite (echtes Postgres als WebAssembly) mit einem kleinen Supabase-Nachbau (`tests/helpers/db.ts`) | Die Original-Migrationen werden eingespielt und die Policies real geprüft – ohne Docker und ohne Supabase-Projekt. |
+
+## Uploads & Textextraktion (Phase 2)
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Wo wird extrahiert? | **Im Browser** (pdf.js, mammoth, JSZip); der Server bekommt nur den fertigen Text | Netlify-Funktionen haben ein Zeitlimit und ein Größenlimit (~6 MB) für Anfragen. Große Skripten würden serverseitig scheitern. Im Browser gibt es außerdem einen echten Fortschritt („Seite 12 von 80“). |
+| Datei-Upload | Direkt vom Browser in Supabase Storage (privater Bucket, Ordner = User-ID, per RLS geschützt) | Kein Umweg über die Serverfunktion, Fortschrittsanzeige per XHR. |
+| Gescannte PDFs | Seiten mit < 40 Zeichen Text werden gerendert und einzeln an Claude Vision geschickt (max. 400 Seiten pro Datei) | Erkennt gemischte PDFs (teils Text, teils Scan) seitengenau; jede Anfrage bleibt kurz. |
+| OCR-Modell | `claude-haiku-5-5` (über `CLAUDE_MODEL_OCR` änderbar) | „Kleine Aufgabe“ mit hohem Volumen: ~20× günstiger als Sonnet bei sehr guter Texterkennung. |
+| Seitenangaben | PDF: Seite, PPTX: Folie, DOCX/Text: „Abschnitt n“ | Word kennt keine festen Seiten – eine erfundene Seitenzahl wäre irreführend. |
+| Abschnitte | ~1600 Zeichen Ziel, 2400 Maximum, Überschriften-Erkennung, ein Satz Überlappung | Guter Kompromiss für Suche und Zitierbarkeit; getestet in `tests/extract.test.ts`. |
+| Embeddings | **Voyage AI** (`voyage-3.5`, 1024 Dimensionen), optional | Anthropic bietet keine eigenen Embeddings an und empfiehlt Voyage; sehr gut für Deutsch, großzügiges Gratis-Kontingent. Es ist aber ein 5. Key – deshalb **optional**. |
+| Suche ohne Embeddings | Hybride Suche `match_chunks`: Vektor **und** deutsche Postgres-Volltextsuche, per Reciprocal Rank Fusion gemischt | Ohne `VOYAGE_API_KEY` läuft alles über die Volltextsuche – StudyPie funktioniert also schon mit den vier Pflicht-Keys. Mit Key wird die Suche „sinngemäß“ besser. |
+| Abbruch | Bleibt eine Verarbeitung hängen (Tab geschlossen), kann sie in der Liste mit ↻ neu gestartet werden | Die Datei liegt schon im Storage und wird von dort erneut gelesen. |
