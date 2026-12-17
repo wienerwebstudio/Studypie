@@ -36,10 +36,10 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Probeklausur mit Zeitlimit, Auswertung, „Fehler wiederholen“
 
 ## Phase 6 – Lernplan & Motivation
-- [ ] Lernplan aus Prüfungsdatum, verpasste Tage neu verteilen
-- [ ] Dashboard (Heute fällig, Streak, XP/Level, Fortschritt, Maskottchen)
-- [ ] Pomodoro-Timer im Pie-Design
-- [ ] Browser-Push-Erinnerungen (opt-in)
+- [x] Lernplan aus Prüfungsdatum, verpasste Tage neu verteilen
+- [x] Dashboard (Heute fällig, Streak, XP/Level, Fortschritt, Maskottchen)
+- [x] Pomodoro-Timer im Pie-Design
+- [x] Browser-Push-Erinnerungen (opt-in)
 
 ## Phase 7 – Kosten, Sicherheit, Datenschutz
 - [ ] Token-Protokoll, Monatslimit, Anzeige in den Einstellungen

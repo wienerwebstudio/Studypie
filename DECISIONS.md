@@ -86,3 +86,18 @@ Neueste Einträge stehen jeweils am Ende des Abschnitts.
 | Lückentext | Vergleich ohne Groß/Klein, Umlaut-Schreibweise, Artikel und Satzzeichen; ein Tippfehler wird bei längeren Wörtern toleriert | Niemand soll an „Ainswort“ statt „Ainsworth“ scheitern – es gibt dann aber einen Hinweis auf die Schreibweise. |
 | Probeklausur | Zufällige Fragen, Countdown ab Server-Startzeit (übersteht Neuladen), automatische Abgabe bei 0, offene Fragen zählen als falsch, Note nach 50 %-Schlüssel als Orientierung | Prüfungsnah, aber ehrlich als „kein offizieller Notenschlüssel“ gekennzeichnet. |
 | XP | Werden ausschließlich auf dem Server berechnet (Karte 2 XP, „Nochmal“ 1 XP, Quiz richtig 3 / falsch 1, Klausur +20) | Auch Fehler geben ein bisschen XP – Dranbleiben soll belohnt werden. |
+
+## Lernplan & Motivation (Phase 6)
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Lerneinheiten | Pro Unterlage: lesen → Karten (in 20er-Paketen) → Quiz, in Upload-Reihenfolge | Erst verstehen, dann einprägen, dann prüfen – und der Plan folgt der Reihenfolge der Vorlesung. |
+| Verteilung | Gleichmäßig über alle Tage bis zum Tag vor der Prüfung; der Prüfungstag bleibt frei | Kein Stapeln am Anfang oder Ende. |
+| Endspurt | Ab 5 Tagen Vorlauf: Probeklausur zwei Tage vorher + Fehlerwiederholung, am Vortag nur lockere Wiederholung; ab 8 Tagen ein zusätzlicher Wiederholungstag | Neuer Stoff ist vor dem Endspurt fertig. |
+| Verpasste Tage | Beim Öffnen von Dashboard/Lernplan wird alles Offene ab heute neu verteilt (Reihenfolge bleibt, Erledigtes bleibt, Endspurt bleibt an seinem Tag) | „Kein Stress – du bist wieder im Plan“ statt roter Überfällig-Listen. |
+| Tagespensum | „Minuten pro Tag“ je Fach ist ein Zielwert; passt der Stoff nicht hinein, wird trotzdem alles eingeplant und freundlich darauf hingewiesen | Ein Plan, der Stoff weglässt, hilft bei der Prüfung nicht. |
+| Streak | Zählt Kalendertage in der Zeitzone der Nutzerin (Standard Europe/Vienna); atomar in Postgres verbucht | Kein Verrutschen um Mitternacht oder bei Sommerzeit. |
+| Level | Gesamt-XP für Level L = 50·L·(L−1) (100, 300, 600 …), dazu Titel von „Krümelchen“ bis „Pie-Königin“ | Am Anfang schnelle Erfolge, später gemächlicher. |
+| Maskottchen | Stimmung und Text ergeben sich aus Fälligem, Streak, Pause und Prüfungsnähe (`src/lib/motivation.ts`) – nach längerer Pause schläft Pie, macht aber nie Vorwürfe | Motivierend, nie beschämend. |
+| Pomodoro | Kuchen-Timer (die Füllung wird „aufgegessen“), Zustand in `localStorage`, Zeit wird aus dem Endzeitpunkt berechnet | Läuft korrekt weiter, auch wenn der Tab im Hintergrund gedrosselt oder neu geladen wird. |
+| Push | Web-Push mit VAPID (`web-push`), Opt-in in den Einstellungen, stündlicher Netlify-Job → `/api/cron/reminders` (mit `CRON_SECRET`) | Höchstens eine Erinnerung pro Tag zur gewählten Stunde und nur, wenn noch nicht gelernt wurde. Ohne VAPID-Schlüssel ist die Funktion sauber deaktiviert. |
