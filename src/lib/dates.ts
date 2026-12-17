@@ -92,3 +92,17 @@ export function greetingForHour(hour: number): string {
   if (hour < 22) return "Guten Abend";
   return "Schön, dass du noch da bist";
 }
+
+/** UTC-Zeitpunkt, an dem in der Zeitzone der heutige Kalendertag begonnen hat. */
+export function startOfLocalDay(timeZone: string = DEFAULT_TIMEZONE, now: Date = new Date()): Date {
+  const date = localDateString(timeZone, now);
+  let offsetMs = 0;
+  try {
+    const wall = new Date(now.toLocaleString("en-US", { timeZone }));
+    const utc = new Date(now.toLocaleString("en-US", { timeZone: "UTC" }));
+    offsetMs = wall.getTime() - utc.getTime();
+  } catch {
+    offsetMs = 0;
+  }
+  return new Date(Date.parse(`${date}T00:00:00.000Z`) - offsetMs);
+}

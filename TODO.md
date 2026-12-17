@@ -31,9 +31,9 @@ Fortschritt aller Phasen. Nach jeder Phase: `npm run build`, `npm run lint`, `np
 - [x] Prompt Caching für den Dokumentkontext
 
 ## Phase 5 – Lernen
-- [ ] Karteikarten mit FSRS, Swipe-Gesten, Tastaturkürzel
-- [ ] Quiz-Modus mit sofortigem Feedback
-- [ ] Probeklausur mit Zeitlimit, Auswertung, „Fehler wiederholen“
+- [x] Karteikarten mit FSRS, Swipe-Gesten, Tastaturkürzel
+- [x] Quiz-Modus mit sofortigem Feedback
+- [x] Probeklausur mit Zeitlimit, Auswertung, „Fehler wiederholen“
 
 ## Phase 6 – Lernplan & Motivation
 - [ ] Lernplan aus Prüfungsdatum, verpasste Tage neu verteilen

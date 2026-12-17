@@ -70,3 +70,19 @@ Neueste Einträge stehen jeweils am Ende des Abschnitts.
 | „Mach Karteikarten daraus“ | Strukturierte Ausgabe (gleiche JSON→zod→Retry-Logik), Vorschau im Chat, Auswahl per Häkchen, dann „ins Lernset übernehmen“ | Sie entscheidet, was ins Lernset kommt; doppeltes Übernehmen ist ausgeschlossen. |
 | Chat-Titel | Haiku vergibt nach der ersten Nachricht einen kurzen Titel (parallel zur Antwort) | Typische „kleine Aufgabe“; bei Fehlern wird die erste Nachricht gekürzt verwendet. |
 | Streaming | NDJSON über `fetch` + `ReadableStream`; Stopp-Knopf bricht die Anfrage wirklich ab | Kein zusätzliches SDK im Browser nötig; der API-Key bleibt auf dem Server. |
+
+## Lernen (Phase 5)
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| ts-fsrs-Version | `ts-fsrs` 5.4 (FSRS-6-Parameter) statt 6.x | Version 6 verlangt Node ≥ 24 und hat eine neue, asynchrone API. 5.4 ist stabil, läuft auf Node 22 (Netlify-Standard) und im Browser. |
+| FSRS-Einstellungen | Ziel-Erinnerungsquote 90 %, Lernschritte aktiv, Maximalintervall 365 Tage (strikt gekappt), leichte Zufallsstreuung | 90 % ist der empfohlene Standard; ein Jahr reicht fürs Studium. |
+| Wer rechnet? | Der **Server** berechnet den neuen Kartenzustand (`/api/review`); der Browser rechnet nur für die Vorschau auf den Knöpfen und die Warteschlange mit | Der Lernfortschritt ist nicht manipulierbar und bleibt konsistent, die Oberfläche reagiert trotzdem sofort. |
+| Sitzung | Erst alle fälligen Wiederholungen (älteste zuerst, max. 100), dann neue Karten bis zum Tagesziel (Einstellung, Standard 20). Karten mit kurzer Fälligkeit (< 20 Min.) kommen in derselben Runde wieder | Entspricht dem üblichen Anki-Ablauf. |
+| Swipe-Gesten | Waagrecht: ← Nochmal, → Gut. „Schwer“ und „Leicht“ über die Knöpfe | Senkrechte Wischgesten würden mit dem Scrollen langer Antworten kollidieren. |
+| Tastatur | Leertaste/Enter = umdrehen bzw. „Gut“, 1–4 = Bewertung, ←/→ = Nochmal/Gut | Schnelles Lernen am Laptop ohne Maus. |
+| „Frei üben“ | Zufällige Karten ohne Einfluss auf die Planung (nur gewusst/nicht gewusst) | Zum Weiterlernen, wenn nichts fällig ist – ohne den FSRS-Rhythmus zu stören. |
+| Quiz-Auswahl | „Klug gemischt“: zuerst nie beantwortete Fragen, dann die mit der schlechtesten Quote | So wird automatisch das geübt, was noch nicht sitzt. |
+| Lückentext | Vergleich ohne Groß/Klein, Umlaut-Schreibweise, Artikel und Satzzeichen; ein Tippfehler wird bei längeren Wörtern toleriert | Niemand soll an „Ainswort“ statt „Ainsworth“ scheitern – es gibt dann aber einen Hinweis auf die Schreibweise. |
+| Probeklausur | Zufällige Fragen, Countdown ab Server-Startzeit (übersteht Neuladen), automatische Abgabe bei 0, offene Fragen zählen als falsch, Note nach 50 %-Schlüssel als Orientierung | Prüfungsnah, aber ehrlich als „kein offizieller Notenschlüssel“ gekennzeichnet. |
+| XP | Werden ausschließlich auf dem Server berechnet (Karte 2 XP, „Nochmal“ 1 XP, Quiz richtig 3 / falsch 1, Klausur +20) | Auch Fehler geben ein bisschen XP – Dranbleiben soll belohnt werden. |

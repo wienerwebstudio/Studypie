@@ -10,16 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldHint, Input, Label, Select, Textarea } from "@/components/ui/input";
 import { deleteQuestionsAction, saveQuestionAction } from "@/lib/actions/content";
+import { correctAnswerText } from "@/lib/quiz";
 import { QUESTION_TYPE_LABELS, QUESTION_TYPES, type QuestionType, type QuizQuestion } from "@/lib/types";
 import { cn, truncate } from "@/lib/utils";
 
 const DIFFICULTY_LABELS: Record<number, string> = { 1: "Leicht", 2: "Mittel", 3: "Schwer" };
-
-export function correctAnswerText(question: QuizQuestion): string {
-  if (question.question_type === "multiple_choice") return question.options[question.correct_index ?? 0] ?? "";
-  if (question.question_type === "true_false") return question.correct_bool ? "Richtig" : "Falsch";
-  return question.correct_text ?? "";
-}
 
 function QuestionEditor({
   open,
